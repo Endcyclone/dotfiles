@@ -21,3 +21,13 @@ if ($content -and $content.Contains($MarkerStart)) {
     Add-Content -Path $PROFILE -Value $lines
     Write-Host "installed: $PROFILE"
 }
+
+# ~/.gitconfig に git/aliases.gitconfig を include させる（冪等）
+$GitAliasesFile = Join-Path $DotfilesDir "git" | Join-Path -ChildPath "aliases.gitconfig"
+$existingIncludes = git config --global --get-all include.path 2>$null
+if ($existingIncludes -contains $GitAliasesFile) {
+    Write-Host "already installed: git include.path ($GitAliasesFile)"
+} else {
+    git config --global --add include.path $GitAliasesFile
+    Write-Host "installed: git include.path ($GitAliasesFile)"
+}

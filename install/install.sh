@@ -28,3 +28,12 @@ add_loader() {
 
 add_loader "$HOME/.zshrc"
 add_loader "$HOME/.bashrc"
+
+# ~/.gitconfig に git/aliases.gitconfig を include させる（冪等）
+GIT_ALIASES_FILE="$DOTFILES_DIR/git/aliases.gitconfig"
+if git config --global --get-all include.path 2>/dev/null | grep -qF "$GIT_ALIASES_FILE"; then
+  echo "already installed: git include.path ($GIT_ALIASES_FILE)"
+else
+  git config --global --add include.path "$GIT_ALIASES_FILE"
+  echo "installed: git include.path ($GIT_ALIASES_FILE)"
+fi

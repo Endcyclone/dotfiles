@@ -7,8 +7,9 @@
 
 - `shell/functions/*.sh` — bash・zsh共通の関数。各マシンの `.zshrc` / `.bashrc` 末尾のローダー（`install.sh` が追記）が全ファイルを自動 `source` する
 - `pwsh/functions/*.ps1` — PowerShell版。`shell/functions` と同名のファイルで対応させる（実装はシェル間で共有できないため個別に書く）
-- `install/install.sh` — `~/.zshrc` と `~/.bashrc` にローダーブロックを追記する（冪等）
-- `install/install.ps1` — `$PROFILE` にローダーブロックを追記する（冪等）
+- `git/aliases.gitconfig` — git aliasの定義（`[alias]` セクションのみ）。`install.sh` / `install.ps1` が `git config --global --add include.path` でこのファイルを `~/.gitconfig` に include させる（冪等）。`user.email` など個人情報系の設定はこのリポジトリで管理せず、各マシンの `~/.gitconfig` 本体に残す
+- `install/install.sh` — `~/.zshrc` と `~/.bashrc` にローダーブロックを追記し、`~/.gitconfig` に `git/aliases.gitconfig` を include させる（冪等）
+- `install/install.ps1` — `$PROFILE` にローダーブロックを追記し、`~/.gitconfig` に `git/aliases.gitconfig` を include させる（冪等）
 
 ## 関数を追加・変更するときの注意
 
@@ -17,6 +18,11 @@
 - **動作確認は関係する全シェルで行うこと**: このリポジトリに自動テストはないので、`bash -c '...'` / `zsh -c '...'` / `pwsh -NoProfile -Command '...'` で実際にsourceして手動でdry-run確認する。`claude` コマンドなど実行に副作用があるものを呼ぶ関数は、最終呼び出し部分を除いた内部ロジックだけを切り出して検証するとよい
 - **`install.sh` / `install.ps1` はマーカーコメント（`# >>> dotfiles (Endcyclone/dotfiles): shell functions >>>` 等）で冪等性を担保している**: 編集する際はこのマーカー文字列を変更しないこと（変更すると各マシンで二重に追記されてしまう）
 - パス結合は `Join-Path` （PowerShell）/ `${var##*/}` や `dirname`（bash/zsh）など、プラットフォーム非依存の書き方を使うこと。バックスラッシュ直書きはLinux上のpwshで壊れる
+
+## git aliasを追加・変更するときの注意
+
+- `git/aliases.gitconfig` の `[alias]` セクションに追記・編集する。`~/.gitconfig` 本体には書かない（include されているファイルに書けば全マシンに自動反映される）
+- 動作確認は `git config --global --add include.path <このファイルの絶対パス>` を一時的に通してから `git <alias名>` を実行するか、`git config --file git/aliases.gitconfig --get-regexp alias` で構文を確認する
 
 ## 現在の関数一覧
 

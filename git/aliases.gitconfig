@@ -1,0 +1,5 @@
+[alias]
+	show-graph = log --graph --decorate --abbrev-commit --format=format:'%C(blue)%h%C(reset) - %C(green)(%ar)%C(reset)%C(yellow)%d%C(reset)\n  %C(white)%s%C(reset) %C(dim white)- %an%C(reset)'
+	clean-merged = "!git fetch --prune && { git branch --merged main; git branch -v | grep '\\[gone\\]'; } | sed 's/^[+* ]*//' | awk '{print $1}' | grep -v '^main$' | sort -u | while read branch; do worktree=$(git worktree list | grep \"\\[$branch\\]\" | awk '{print $1}'); if [ -n \"$worktree\" ]; then git worktree unlock \"$worktree\"; git worktree remove \"$worktree\"; fi; git branch -D \"$branch\"; done"
+	fp = fetch -p
+	wl = worktree list
