@@ -11,10 +11,11 @@ $content = Get-Content $PROFILE -Raw -ErrorAction SilentlyContinue
 if ($content -and $content.Contains($MarkerStart)) {
     Write-Host "already installed: $PROFILE"
 } else {
+    $functionsDir = Join-Path $DotfilesDir "pwsh" | Join-Path -ChildPath "functions"
     $lines = @(
         ""
         $MarkerStart
-        "Get-ChildItem -Path `"$DotfilesDir\pwsh\functions`" -Filter *.ps1 | ForEach-Object { . `$_.FullName }"
+        "Get-ChildItem -Path `"$functionsDir`" -Filter *.ps1 | ForEach-Object { . `$_.FullName }"
         $MarkerEnd
     )
     Add-Content -Path $PROFILE -Value $lines
