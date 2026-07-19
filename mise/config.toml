@@ -1,0 +1,6 @@
+[tools]
+gh = "latest"
+fzf = "latest"
+ghq = "latest"
+uv = "latest"
+node = "latest"

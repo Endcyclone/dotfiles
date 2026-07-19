@@ -22,6 +22,25 @@ if ($content -and $content.Contains($MarkerStart)) {
     Write-Host "installed: $PROFILE"
 }
 
+# $PROFILE に mise/config.toml をグローバル設定として指すよう追記する（冪等）
+$MiseMarkerStart = "# >>> dotfiles (Endcyclone/dotfiles): mise global config >>>"
+$MiseMarkerEnd   = "# <<< dotfiles (Endcyclone/dotfiles): mise global config <<<"
+
+$content = Get-Content $PROFILE -Raw -ErrorAction SilentlyContinue
+if ($content -and $content.Contains($MiseMarkerStart)) {
+    Write-Host "already installed: $PROFILE (mise)"
+} else {
+    $miseConfigFile = Join-Path $DotfilesDir "mise" | Join-Path -ChildPath "config.toml"
+    $lines = @(
+        ""
+        $MiseMarkerStart
+        "`$env:MISE_GLOBAL_CONFIG_FILE = `"$miseConfigFile`""
+        $MiseMarkerEnd
+    )
+    Add-Content -Path $PROFILE -Value $lines
+    Write-Host "installed: $PROFILE (mise)"
+}
+
 # ~/.gitconfig に git/aliases.gitconfig を include させる（冪等）
 $GitAliasesFile = Join-Path $DotfilesDir "git" | Join-Path -ChildPath "aliases.gitconfig"
 $existingIncludes = git config --global --get-all include.path 2>$null

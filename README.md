@@ -6,8 +6,9 @@
 shell/functions/*.sh   bash・zsh共通の関数
 pwsh/functions/*.ps1   PowerShell版（shell/functions と同名で対応）
 git/aliases.gitconfig  git aliasの定義
-install/install.sh     ~/.zshrc, ~/.bashrc にローダーを追記、~/.gitconfig に git alias を include（冪等）
-install/install.ps1    $PROFILE にローダーを追記、~/.gitconfig に git alias を include（冪等）
+mise/config.toml       mise（ツールバージョンマネージャ）のグローバル設定（オンボーディングで揃えるCLIツール一覧）
+install/install.sh     ~/.zshrc, ~/.bashrc にローダーを追記、mise/git aliasの設定を反映（冪等）
+install/install.ps1    $PROFILE にローダーを追記、mise/git aliasの設定を反映（冪等）
 ```
 
 ## セットアップ
@@ -35,3 +36,7 @@ pwsh -File dotfiles\install\install.ps1
 ## git aliasを追加するとき
 
 `git/aliases.gitconfig` の `[alias]` セクションに追記する。`~/.gitconfig` 本体には書かない（`install.sh` / `install.ps1` が `include.path` で `git/aliases.gitconfig` を読み込ませているため、そちらに書けば全マシンで自動的に反映される）。
+
+## miseで管理するツールを追加するとき
+
+`mise/config.toml` の `[tools]` セクションに追記する（`mise` 自身のインストールは別途必要）。`install.sh` / `install.ps1` が `MISE_GLOBAL_CONFIG_FILE` 環境変数でこのファイルをmiseのグローバル設定として指すようにしているため、そちらに書けば全マシンで自動的に反映される。
