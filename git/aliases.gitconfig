@@ -3,4 +3,4 @@
 	clean-merged = "!git fetch --prune && { git branch --merged main; git branch -v | grep '\\[gone\\]'; } | sed 's/^[+* ]*//' | awk '{print $1}' | grep -v '^main$' | sort -u | while read branch; do worktree=$(git worktree list | grep \"\\[$branch\\]\" | awk '{print $1}'); if [ -n \"$worktree\" ]; then git worktree unlock \"$worktree\"; git worktree remove \"$worktree\"; fi; git branch -D \"$branch\"; done"
 	fp = fetch -p
 	wl = worktree list
-	sm = switch main
+	sm = !git switch main && git pull
