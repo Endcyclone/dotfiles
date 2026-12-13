@@ -8,7 +8,7 @@
 - `shell/functions/*.sh` — bash・zsh共通の関数。各マシンの `.zshrc` / `.bashrc` 末尾のローダー（`install.sh` が追記）が全ファイルを自動 `source` する
 - `pwsh/functions/*.ps1` — PowerShell版。`shell/functions` と同名のファイルで対応させる（実装はシェル間で共有できないため個別に書く）
 - `git/aliases.gitconfig` — git aliasの定義（`[alias]` セクションのみ）。`install.sh` / `install.ps1` が `git config --global --add include.path` でこのファイルを `~/.gitconfig` に include させる（冪等）。`user.email` など個人情報系の設定はこのリポジトリで管理せず、各マシンの `~/.gitconfig` 本体に残す
-- `mise/config.toml` — mise（ツールバージョンマネージャ）のグローバル設定（`[tools]` セクションのみ）。新しいマシンのオンボーディングで揃えたいCLIツール一覧を管理する。`install.sh` / `install.ps1` が環境変数 `MISE_GLOBAL_CONFIG_FILE` でこのファイルをmiseのグローバル設定として指すようにする（冪等）。mise自体のインストールはこのリポジトリの管轄外
+- `mise/config.toml` — mise（ツールバージョンマネージャ）のグローバル設定。`[tools]` で新しいマシンのオンボーディングで揃えたいCLIツール一覧を、`[settings]` でmise自体の設定を管理する。`install.sh` / `install.ps1` が環境変数 `MISE_GLOBAL_CONFIG_FILE` でこのファイルをmiseのグローバル設定として指すようにする（冪等）。mise自体のインストールはこのリポジトリの管轄外
 - `install/install.sh` — `~/.zshrc` と `~/.bashrc` にローダーブロックを追記し、`~/.gitconfig` に `git/aliases.gitconfig` を include させ、`MISE_GLOBAL_CONFIG_FILE` で `mise/config.toml` を指すようにする（冪等）
 - `install/install.ps1` — `$PROFILE` にローダーブロックを追記し、`~/.gitconfig` に `git/aliases.gitconfig` を include させ、`MISE_GLOBAL_CONFIG_FILE` で `mise/config.toml` を指すようにする（冪等）
 
@@ -30,6 +30,7 @@
 - `mise/config.toml` の `[tools]` セクションに追記・編集する。バージョンは基本的に `"latest"` を使う（固定したい場合のみ具体的なバージョンを指定する）
 - 動作確認は `MISE_GLOBAL_CONFIG_FILE=<このファイルの絶対パス> mise ls` などで一時的に読み込ませて構文・解決結果を確認する
 - ツールがmiseのレジストリに存在するかは `mise registry <name>` または https://mise.jdx.dev/registry.html で事前に確認する（全てのCLIツールがmiseでカバーできるわけではない）
+- `[settings]` の `idiomatic_version_file_enable_tools = ["node"]` により、`.node-version` / `.nvmrc` のあるリポジトリではその版のNodeを使う（無ければ `[tools]` の `latest`）。pnpmを使うリポジトリでは、Nodeの版ごとに一度 `corepack enable` を実行する
 
 ## 現在の関数一覧
 
